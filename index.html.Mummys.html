@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MummyS Fastfood &amp; Restaurant | Dharmanagar, Tripura</title>
+<meta name="description" content="MummyS Fastfood & Restaurant, Dharmanagar: momos, dum biryani, rolls, Chinese and Indian fast food.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME TOKENS ===== */
+:root{--bg:#0B0B0B;--bg2:#141414;--gold:#C6A15B;--gold2:#E2C68D;--text:#F7F3EA;--mute:#A6A6A6;--line:rgba(198,161,91,.35)}
+:root[data-theme=light]{--bg:#F8F5EF;--bg2:#FFFFFF;--gold:#A98543;--gold2:#8a6a30;--text:#191919;--mute:#77716A;--line:rgba(169,133,67,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.7 Inter,sans-serif;transition:background .4s,color .4s}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.2}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.alt{background:var(--bg2)}
+.page{display:none}.page.on{display:block}
+.script{font:italic 500 1.4rem 'Cormorant Garamond',serif;color:var(--gold)}
+.rule{width:64px;height:1px;background:var(--gold);margin:18px 0}
+.center{text-align:center}.center .rule{margin:18px auto}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+p.lead{color:var(--mute);max-width:620px}.center p.lead{margin:auto}
+/* buttons */
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold2);background:none;padding:13px 28px;font:500 .8rem Inter;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--gold);color:#0B0B0B}
+.btn.fill{background:var(--gold);color:#0B0B0B}.btn.fill:hover{background:var(--gold2)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.center .btns{justify-content:center}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(11,11,11,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font:700 1.6rem 'Playfair Display';color:#F7F3EA;letter-spacing:.04em}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:30px;align-items:center}
+.links a.nl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#F7F3EA;position:relative;padding:4px 0}
+.links a.nl::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:.3s}
+.links a.nl:hover::after,.links a.nl.act::after{width:100%}
+.ic{background:none;border:1px solid var(--line);color:#F7F3EA;width:40px;height:40px;cursor:pointer;position:relative}
+.ic:hover{border-color:var(--gold)}
+#cnt{position:absolute;top:-8px;right:-8px;background:var(--gold);color:#000;font-size:.7rem;min-width:19px;height:19px;border-radius:50%;line-height:19px}
+.burger{display:none}
+@media(max-width:960px){
+.burger{display:block}
+.links{position:fixed;inset:78px 0 auto;background:#0B0B0B;flex-direction:column;padding:28px;gap:22px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.4s;z-index:-1}
+.links.open{transform:none}
+section{padding:68px 0}}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:#0B0B0B center/cover;color:#F7F3EA;padding:120px 0 80px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.7),rgba(11,11,11,.55) 50%,rgba(11,11,11,.92))}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);letter-spacing:.03em;margin:10px 0}
+.hero.sm{min-height:62vh}.hero.sm h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+.hero .sub{font-size:1.1rem;max-width:560px;color:#d8d2c4}
+.in{animation:rise 1s both}.in:nth-child(2){animation-delay:.2s}.in:nth-child(3){animation-delay:.4s}.in:nth-child(4){animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:26px;left:50%;width:1px;height:50px;background:linear-gradient(var(--gold),transparent)}
+/* layout */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.rev>:first-child{order:2}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:32px}.split.rev>:first-child{order:0}}
+.frame{position:relative}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);z-index:-1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px;margin-top:48px}
+.card{background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.alt .card{background:var(--bg)}
+.card .im{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#2a2112,#0B0B0B)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.05)}
+.card .b{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.2rem}.card p{color:var(--mute);font-size:.92rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.price{color:var(--gold2);font:500 1.1rem 'Playfair Display'}
+.add{background:none;border:1px solid var(--gold);color:var(--gold2);padding:8px 14px;font:500 .72rem Inter;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.add:hover{background:var(--gold);color:#000}
+.feat{padding:30px 24px;border:1px solid var(--line);text-align:center}
+.feat i{font-style:normal;color:var(--gold);font:italic 500 2rem 'Cormorant Garamond'}
+.feat h3{font-size:1.1rem;margin:8px 0}.feat p{color:var(--mute);font-size:.92rem}
+.band{min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;background:#0B0B0B center/cover fixed;position:relative;color:#F7F3EA}
+.band::before{content:"";position:absolute;inset:0;background:rgba(11,11,11,.62)}
+.band h2{position:relative;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:.06em}
+.rating{font:500 3rem 'Playfair Display';color:var(--gold2)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;background:#1b160c}
+.gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr)}}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line);margin-top:40px}
+.info div{padding:22px;border-right:1px solid var(--line)}
+.info b{display:block;color:var(--gold2);font:500 .75rem Inter;letter-spacing:.12em;text-transform:uppercase}
+/* menu */
+.mtools{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:34px 0 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cat{background:none;border:1px solid var(--line);color:var(--text);padding:9px 18px;font:500 .78rem Inter;letter-spacing:.08em;cursor:pointer}
+.cat.on,.cat:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:13px 14px;font:inherit}
+.alt input,.alt select,.alt textarea{background:var(--bg)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+#q{max-width:260px}
+.notice{border:1px solid var(--line);padding:12px 16px;color:var(--mute);font-size:.88rem;margin-top:26px}
+/* cart */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--gold);z-index:90;transform:translateX(105%);transition:.4s;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;display:none}#shade.open{display:block}
+.dh,.df{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.df{border:0;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;gap:12px}
+#items{flex:1;overflow:auto;padding:10px 22px}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;background:none;border:1px solid var(--line);color:var(--text);cursor:pointer}
+.rm{border:0!important;color:var(--mute)!important}
+.tot{display:flex;justify-content:space-between;font:500 1.2rem 'Playfair Display'}
+/* forms */
+.form{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.form .full{grid-column:1/-1}
+.form label{font-size:.78rem;letter-spacing:.08em;color:var(--mute);display:block;margin-bottom:4px}
+.err{color:#e0836b;font-size:.8rem;min-height:1em}
+@media(max-width:600px){.form{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);padding:36px;background:var(--bg2)}
+.alt .box{background:var(--bg)}
+iframe{width:100%;height:380px;border:1px solid var(--line);filter:grayscale(.4)}
+footer{background:#0B0B0B;color:#A6A6A6;padding:60px 0 28px;border-top:1px solid var(--line);font-size:.9rem}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer h4{color:#E2C68D;font:500 .78rem Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+footer a{display:block;padding:2px 0}footer a:hover{color:#E2C68D}
+@media(max-width:700px){footer .g{grid-template-columns:1fr}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);background:var(--bg2);border:1px solid var(--gold);padding:14px 22px;opacity:0;transition:.4s;z-index:100;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== PREMIUM REFINEMENT: rounded forms + smooth motion ===== */
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+body{letter-spacing:.005em}
+h2{letter-spacing:.01em}
+.hero h1{letter-spacing:.08em}
+.page.on{animation:pg 1.1s var(--ease)}
+@keyframes pg{from{opacity:0}to{opacity:1}}
+.in{animation:rise 1.5s var(--ease) both}
+.in:nth-child(2){animation-delay:.3s}.in:nth-child(3){animation-delay:.6s}.in:nth-child(4){animation-delay:.9s}
+.scroll{animation:flow 2.6s ease-in-out infinite}
+@keyframes flow{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* scroll reveal: animation-based so hover transforms still work */
+.rv{opacity:0}
+.rv.vis{opacity:1;animation:rev 1.2s var(--ease) backwards;animation-delay:var(--d,0s)}
+@keyframes rev{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+/* ornamental divider */
+.rule{width:120px;position:relative;background:linear-gradient(90deg,var(--gold),transparent);overflow:visible}
+.rule::after{content:"";position:absolute;left:0;top:-3px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.center .rule{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.center .rule::after{left:50%;margin-left:-3px}
+/* buttons */
+.btn,.add,.cat{border-radius:999px;transition:background .6s var(--ease),color .6s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease),border-color .6s}
+.btn{padding:15px 34px}
+.btn:hover,.add:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(198,161,91,.55)}
+.ic{border-radius:50%;transition:transform .6s var(--ease),border-color .5s,background .5s}
+.ic:hover{transform:scale(1.1)}
+#cnt{transition:transform .4s var(--ease)}
+.links{transition:transform .8s var(--ease)}
+.links a.nl::after{transition:width .6s var(--ease)}
+header{transition:background .8s var(--ease),border-color .8s}
+/* cards */
+.card{border-radius:22px;box-shadow:0 20px 44px -26px rgba(0,0,0,.6);transition:transform .8s var(--ease),box-shadow .8s var(--ease),border-color .8s}
+.card:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 34px 56px -26px rgba(198,161,91,.4)}
+.card img{transition:transform 1.6s var(--ease)}
+.card:hover img{transform:scale(1.09)}
+.feat{border-radius:22px;transition:transform .8s var(--ease),border-color .8s,background .8s}
+.feat:hover{transform:translateY(-6px);border-color:var(--gold);background:var(--bg2)}
+/* arched Indian-palace image frames */
+.frame img{border-radius:50% 50% 24px 24px/38% 38% 24px 24px}
+.frame::after{border-radius:50% 50% 24px 24px/38% 38% 24px 24px;inset:16px -16px -16px 16px;transition:transform 1s var(--ease)}
+.frame:hover::after{transform:translate(6px,6px)}
+.gal img{border-radius:18px;transition:transform 1.1s var(--ease),filter 1.1s}
+.gal img:hover{transform:scale(1.025);filter:brightness(1.1)}
+.band h2{letter-spacing:.1em}
+/* surfaces and fields */
+.box{border-radius:26px}
+.info{border-radius:22px;overflow:hidden}
+.notice,.mtools+.grid .lead{border-radius:14px}
+iframe{border-radius:24px}
+input,select,textarea{border-radius:14px;transition:border-color .5s,box-shadow .5s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(198,161,91,.16)}
+#q{border-radius:999px;padding-left:20px}
+/* drawer + toast */
+#drawer{border-radius:26px 0 0 26px;transition:transform .8s var(--ease)}
+#shade{display:block;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility .7s}
+#shade.open{opacity:1;visibility:visible}
+.ci{transition:background .4s}
+.qty button{border-radius:50%;transition:background .4s,border-color .4s}
+.qty button:hover{border-color:var(--gold)}
+#toast{border-radius:999px;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="hd"><div class="wrap"><nav>
+  <a href="#home" class="logo">Mummy<span>S</span></a>
+  <div class="links" id="links">
+    <a class="nl" href="#home">Home</a><a class="nl" href="#about">About</a><a class="nl" href="#menu">Menu</a>
+    <a class="nl" href="#reserve">Reservation &amp; Parties</a><a class="nl" href="#contact">Contact</a>
+    <button class="ic" id="theme" aria-label="Toggle dark or light mode">◐</button>
+    <button class="ic" id="cartBtn" aria-label="Open cart">🛒<span id="cnt">0</span></button>
+    <a class="btn fill" href="#menu">Order Now</a>
+  </div>
+  <button class="ic burger" id="burger" aria-label="Menu">☰</button>
+</nav></div></header>
+
+<main>
+<!-- ===== HOME ===== -->
+<div class="page" id="p-home">
+  <div class="hero" data-bg="photo-1563379091339-03b21ab4a4f8"><div class="wrap">
+    <p class="script in">The taste of happiness</p>
+    <h1 class="in">THE TASTE OF HAPPINESS</h1>
+    <p class="sub in"><b style="color:var(--gold2)">MummyS Fastfood &amp; Restaurant</b><br>Freshly Prepared. Beautifully Served. Made to Be Enjoyed.</p>
+    <div class="btns in"><a class="btn fill" href="#menu">Explore Our Menu</a><button class="btn" data-wa="order">Order on WhatsApp</button></div>
+  </div><div class="scroll"></div></div>
+
+  <section><div class="wrap split">
+    <div><h2>A Taste Worth Coming Back For</h2><div class="rule"></div>
+    <p class="lead">At MummyS, we bring together delicious flavours, freshly prepared food and a welcoming dining experience. From steaming hot momos to flavourful biryani, discover something you'll love.</p>
+    <div class="btns"><a class="btn" href="#menu">Explore Menu</a></div></div>
+    <div class="frame"><img data-src="photo-1496116218417-1a781b1c416c" alt="Steaming momos"></div>
+  </div></section>
+
+  <section class="alt"><div class="wrap center">
+    <p class="script">From our kitchen</p><h2>Signature Dishes</h2><div class="rule"></div>
+    <p class="lead">Prices shown are sample prices and need confirmation from the restaurant.</p>
+    <div class="grid" id="sig"></div>
+  </div></section>
+
+  <section><div class="wrap center"><h2>Why Choose MummyS?</h2><div class="rule"></div>
+    <div class="grid">
+      <div class="feat"><i>i</i><h3>Freshly Prepared Food</h3><p>Customers regularly mention how fresh the food tastes.</p></div>
+      <div class="feat"><i>ii</i><h3>Delicious Flavours</h3><p>Dum biryani and momos are the dishes people talk about most.</p></div>
+      <div class="feat"><i>iii</i><h3>Welcoming Atmosphere</h3><p>A clean, friendly place to sit down with family and friends.</p></div>
+      <div class="feat"><i>iv</i><h3>Variety of Choices</h3><p>Indian and Chinese fast food, from rolls to curries.</p></div>
+    </div></div></section>
+
+  <div class="band" data-bg="photo-1555126634-323283e090fa"><h2>GOOD FOOD. GREAT MOMENTS.</h2></div>
+
+  <section><div class="wrap center"><h2>What Customers Say</h2><div class="rule"></div>
+    <div class="rating">4.0 / 5</div><p class="lead">Based on 520 Google reviews. The notes below summarise common feedback, not individual reviews.</p>
+    <div class="grid">
+      <div class="feat"><h3>Quality &amp; freshness</h3><p>Reviewers often describe the food as fresh and of good quality.</p></div>
+      <div class="feat"><h3>Biryani &amp; momos</h3><p>Chicken dum biryani and egg biryani are frequently praised.</p></div>
+      <div class="feat"><h3>Atmosphere &amp; service</h3><p>Guests find the place clean and friendly. Some mention service can be slow at busy times.</p></div>
+    </div>
+    <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MummyS+Fastfood+%26+Restaurant+Dharmanagar">Read More on Google</a></div>
+  </div></section>
+
+  <section class="alt"><div class="wrap center"><h2>Gallery</h2><div class="rule"></div><div class="gal" data-gal></div>
+    <div class="btns"><a class="btn" href="#about/gallery">View Gallery</a></div></div></section>
+
+  <div class="band" data-bg="photo-1631515243349-e0cb75fb8d3a" style="background-attachment:scroll"><div class="wrap" style="position:relative">
+    <h2 style="position:static">YOUR NEXT FAVOURITE MEAL AWAITS</h2>
+    <div class="btns" style="justify-content:center"><a class="btn fill" href="#menu">Explore Menu</a><a class="btn" href="#contact">Contact Us</a></div></div></div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="p-about">
+  <div class="hero sm" data-bg="photo-1585032226651-759b368d7246"><div class="wrap">
+    <h1 class="in">OUR STORY, OUR FLAVOUR</h1>
+    <p class="sub in">Good food brings people together. At MummyS Fastfood &amp; Restaurant, we believe every meal should be fresh, satisfying and full of flavour.</p></div></div>
+  <section><div class="wrap split"><div class="frame"><img data-src="photo-1496116218417-1a781b1c416c" alt="Momos"></div>
+    <div><h2>Welcome to MummyS</h2><div class="rule"></div><p class="lead">MummyS is a fast-food restaurant in Dharmanagar, Tripura, serving momos, biryani, rolls, noodles and curries in a friendly, easygoing setting.</p></div></div></section>
+  <section class="alt"><div class="wrap split rev"><div class="frame"><img data-src="photo-1563379091339-03b21ab4a4f8" alt="Biryani"></div>
+    <div><h2>Our Food Philosophy</h2><div class="rule"></div><p class="lead">Food should be prepared fresh and served hot, with flavours people remember. We keep the menu familiar and the portions satisfying.</p></div></div></section>
+  <section><div class="wrap split"><div class="frame"><img data-src="photo-1565557623262-b51c2513a641" alt="Curry"></div>
+    <div><h2>What Makes Us Special</h2><div class="rule"></div><p class="lead">Our chicken dum biryani and momos are the dishes guests mention most, alongside egg biryani, rolls and Chinese favourites.</p></div></div></section>
+  <section class="alt"><div class="wrap split rev"><div class="frame"><img data-src="photo-1555126634-323283e090fa" alt="Noodles"></div>
+    <div><h2>Our Restaurant Experience</h2><div class="rule"></div><p class="lead">Guests describe a clean and friendly space. Some note that service can be slow when it is busy, so we suggest allowing a little extra time.</p></div></div></section>
+  <section><div class="wrap"><h2>Restaurant Information</h2><div class="rule"></div>
+    <div class="info"><div><b>Name</b>MummyS Fastfood &amp; Restaurant</div><div><b>Location</b>Kalibari Road, Dharmanagar, Tripura</div><div><b>Category</b>Fast Food Restaurant</div><div><b>Price range</b>₹1–₹800 per person</div><div><b>Google rating</b>4.0 / 5 (520 reviews)</div></div></div></section>
+  <section class="alt" id="gallery"><div class="wrap center"><h2>Gallery</h2><div class="rule"></div><div class="gal" data-gal></div></div></section>
+</div>
+
+<!-- ===== MENU ===== -->
+<div class="page" id="p-menu">
+  <div class="hero sm" data-bg="photo-1626074353765-517a681e40be"><div class="wrap"><h1 class="in">OUR MENU</h1><p class="sub in">Momos, biryani, rolls, Chinese and Indian favourites.</p></div></div>
+  <section><div class="wrap">
+    <div class="notice">Sample prices — confirm with restaurant. Orders are confirmed by the restaurant.</div>
+    <div class="mtools"><div class="cats" id="cats"></div><input id="q" type="search" placeholder="Search dishes" aria-label="Search dishes"></div>
+    <div class="grid" id="mgrid"></div>
+  </div></section>
+</div>
+
+<!-- ===== RESERVATION ===== -->
+<div class="page" id="p-reserve">
+  <div class="hero sm" data-bg="photo-1496116218417-1a781b1c416c"><div class="wrap"><h1 class="in">MAKE EVERY MOMENT SPECIAL</h1>
+    <p class="sub in">Planning a family dinner, a casual gathering or a special celebration? Get in touch with MummyS.</p></div></div>
+  <section><div class="wrap"><h2>Table Reservation</h2><div class="rule"></div>
+    <p class="lead">This is a reservation request, not a confirmed booking. The restaurant will confirm with you on WhatsApp.</p>
+    <form class="box form" id="fRes" novalidate style="margin-top:30px">
+      <div><label>Full name</label><input name="name" required></div>
+      <div><label>Phone number</label><input name="phone" type="tel" required></div>
+      <div><label>Date</label><input name="date" type="date" required></div>
+      <div><label>Preferred time</label><input name="time" type="time" required></div>
+      <div class="full"><label>Number of guests</label><input name="guests" type="number" min="1" max="100" required></div>
+      <div class="full"><label>Special requests</label><textarea name="notes" rows="3"></textarea></div>
+      <div class="full err"></div>
+      <div class="full"><button class="btn fill" type="submit">Request a Reservation</button></div>
+    </form></div></section>
+  <section class="alt"><div class="wrap"><h2>CELEBRATE TOGETHER AT MUMMY'S</h2><div class="rule"></div>
+    <p class="lead">Contact the restaurant to discuss group dining and gatherings. Arrangements are agreed directly with the restaurant.</p>
+    <form class="box form" id="fGrp" novalidate style="margin-top:30px">
+      <div><label>Name</label><input name="name" required></div>
+      <div><label>Contact number</label><input name="phone" type="tel" required></div>
+      <div><label>Event date</label><input name="date" type="date" required></div>
+      <div><label>Number of guests</label><input name="guests" type="number" min="1" required></div>
+      <div class="full"><label>Event type</label><select name="event" required><option value="">Select</option><option>Birthday</option><option>Family gathering</option><option>Friends get-together</option><option>Other</option></select></div>
+      <div class="full"><label>Additional requirements</label><textarea name="notes" rows="3"></textarea></div>
+      <div class="full err"></div>
+      <div class="full"><button class="btn fill" type="submit">Send Group Enquiry</button></div>
+    </form></div></section>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="page" id="p-contact">
+  <div class="hero sm" data-bg="photo-1585937421612-70a008356fbe"><div class="wrap"><h1 class="in">WE'D LOVE TO HEAR FROM YOU</h1></div></div>
+  <section><div class="wrap split" style="align-items:start">
+    <div><h2>MummyS Fastfood &amp; Restaurant</h2><div class="rule"></div>
+      <p class="lead"><b>Address</b><br>Kalibari Road, opposite Ajanta Footcare, Power House Quater Complex, Dharmanagar, Baruakandi, Tripura 799250.</p><br>
+      <p class="lead"><b>Phone</b><br>087981 00617<br>Also listed: +91 76429 15100</p><br>
+      <p class="lead"><b>Opening hours</b><br>Daily, closes at 10:00 PM. Opening time to be confirmed.</p>
+      <div class="btns"><a class="btn fill" id="callNow" href="tel:+918798100617">Call Now</a><button class="btn" data-wa="contact">WhatsApp Us</button><a class="btn" target="_blank" rel="noopener" id="dirs" href="#">Get Directions</a></div>
+      <p class="lead" style="margin-top:22px;font-size:.85rem">UPI ID: <span id="upi">to be added by the restaurant</span></p></div>
+    <form class="box form" id="fCon" novalidate style="grid-template-columns:1fr">
+      <div><label>Name</label><input name="name" required></div>
+      <div><label>Phone</label><input name="phone" type="tel" required></div>
+      <div><label>Email</label><input name="email" type="email" required></div>
+      <div><label>Subject</label><input name="subject" required></div>
+      <div><label>Message</label><textarea name="notes" rows="4" required></textarea></div>
+      <div class="err"></div>
+      <div><button class="btn fill" type="submit">Send via WhatsApp</button></div>
+    </form></div></section>
+  <section class="alt" style="padding-top:40px"><div class="wrap"><iframe id="map" loading="lazy" title="Map of MummyS Fastfood &amp; Restaurant"></iframe></div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><div class="g">
+  <div><div class="logo">Mummy<span>S</span></div><p style="margin-top:10px;max-width:340px">Fast food done with care. Kalibari Road, Dharmanagar, Tripura 799250. Open daily, closes at 10:00 PM.</p></div>
+  <div><h4>Explore</h4><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#reserve">Reservation &amp; Parties</a><a href="#contact">Contact</a></div>
+  <div><h4>Reach us</h4><a href="tel:+918798100617">087981 00617</a><a href="tel:+917642915100">+91 76429 15100</a></div>
+</div><p style="margin-top:36px;border-top:1px solid var(--line);padding-top:18px;font-size:.8rem">© MummyS Fastfood &amp; Restaurant. Menu prices are samples until confirmed by the restaurant.</p></div></footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div id="shade"></div>
+<aside id="drawer" aria-label="Cart">
+  <div class="dh"><h3>Your Order</h3><button class="ic" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div id="items"></div>
+  <div class="df"><div class="tot"><span>Total</span><span id="total">₹0</span></div>
+    <button class="btn fill" id="orderWa">Order on WhatsApp</button><button class="btn" id="clear">Clear Cart</button>
+    <small style="color:var(--mute)">Estimated total on sample prices. Orders are confirmed by the restaurant.</small></div>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== EDITABLE SETTINGS ===== */
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";   // EDIT: restaurant WhatsApp, country code + number, no + or spaces
+const UPI_ID = "";                         // EDIT: restaurant UPI ID
+const PHONE_TEL = "+918798100617";
+const ADDRESS = "Kalibari Road, opposite Ajanta Footcare, Power House Quater Complex, Dharmanagar, Baruakandi, Tripura 799250";
+const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=70`;
+const P = {mo:"photo-1496116218417-1a781b1c416c",mo2:"photo-1626074353765-517a681e40be",bi:"photo-1563379091339-03b21ab4a4f8",bi2:"photo-1631515243349-e0cb75fb8d3a",
+  ro:"photo-1603894584373-5ac82b2ae398",no:"photo-1555126634-323283e090fa",no2:"photo-1585937421612-70a008356fbe",cu:"photo-1565557623262-b51c2513a641",cu2:"photo-1589302168068-964664d93dc0",ch:"photo-1604908176997-125f25cc6f3d",ri:"photo-1512058564366-18510be2db19"};
+
+/* ===== MENU DATA — EDIT PRICES HERE (all prices are SAMPLES) ===== */
+const MENU = [
+ ["Momos","Steamed Chicken Momos","Soft steamed dumplings with a juicy chicken filling.",60,"mo"],
+ ["Momos","Chilli Chicken Momos (8 Pieces)","Momos tossed in a spicy chilli sauce.",90,"mo2"],
+ ["Momos","Fried Chicken Momos","Crisp golden-fried chicken momos.",80,"mo2"],
+ ["Momos","Pan Fried Chicken Momos","Seared until crisp underneath, soft on top.",85,"mo"],
+ ["Momos","Steamed Vegetable Momos","Steamed dumplings with a vegetable filling.",50,"mo"],
+ ["Biryani","Chicken Dum Biryani","Slow-cooked fragrant rice with tender chicken.",160,"bi"],
+ ["Biryani","Egg Dum Biryani","Dum-style biryani served with egg.",110,"bi2"],
+ ["Biryani","Dum Biryani and Momo","Biryani paired with a plate of momos.",200,"bi2"],
+ ["Rolls","Double Egg Roll","Paratha rolled with a double egg layer.",50,"ro"],
+ ["Rolls","Egg Roll","Classic street-style egg roll.",35,"ro"],
+ ["Rolls","Chicken Egg Roll","Egg roll with seasoned chicken.",70,"ro"],
+ ["Chinese","Egg Chicken Noodles","Wok-tossed noodles with egg and chicken.",110,"no"],
+ ["Chinese","Chicken Manchurian","Chicken in a tangy Indo-Chinese sauce.",140,"ch"],
+ ["Chinese","Veg Chowmein","Stir-fried noodles with vegetables.",80,"no2"],
+ ["Chicken Specials","Crispy Chicken Lollipop","Crunchy fried chicken lollipops.",150,"ch"],
+ ["Chicken Specials","Chicken Curry","Home-style chicken curry.",150,"cu"],
+ ["Chicken Specials","Kadai Chicken","Chicken cooked with peppers and kadai spices.",170,"cu2"],
+ ["Chicken Specials","Chicken Kosha","Slow-cooked Bengali-style chicken.",170,"cu"],
+ ["Chicken Specials","Chicken Dopiaza","Chicken in a rich onion gravy.",160,"cu2"],
+ ["Indian Food","Rumali Roti","Thin, soft handkerchief bread.",15,"ro"],
+ ["Indian Food","Tarka Dal","Lentils finished with a spiced tempering.",90,"cu2"],
+ ["Indian Food","Roti Tadka","Roti served with a tadka topping.",20,"ro"],
+ ["Indian Food","Jeera Rice","Basmati rice flavoured with cumin.",80,"ri"]
+].map((m,i)=>({id:i,cat:m[0],name:m[1],desc:m[2],price:m[3],img:m[4]}));
+const SIG=[0,5,8,1,14,6];
+
+/* ===== HELPERS ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const inr=n=>"₹"+n;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),3800)}
+function sendWA(text){
+  if(/X/.test(WHATSAPP_NUMBER)){toast("WhatsApp number not set yet. The restaurant needs to add it in the website settings.");return}
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,"_blank","noopener");
+}
+const imgTag=(k,alt)=>`<img loading="lazy" src="${IMG(P[k])}" alt="${alt}" onerror="this.style.opacity=0">`;
+
+/* ===== SCROLL REVEAL ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -6% 0px"});
+function reveal(){
+  $$(".page.on section :is(.wrap>h2,.wrap>p,.wrap>.rule,.card,.feat,.box,.info,.split>div,iframe,.gal img,.notice,.mtools)").forEach(e=>{
+    if(e.classList.contains("rv"))return;
+    const sib=e.parentElement.classList.contains("grid")||e.parentElement.classList.contains("gal");
+    e.style.setProperty("--d",(sib?[...e.parentElement.children].indexOf(e)%4*110:0)+"ms");
+    e.classList.add("rv");io.observe(e);
+  });
+}
+/* ===== ROUTER ===== */
+function route(){
+  const [pg,sub]=(location.hash.slice(1)||"home").split("/");
+  const page=$("#p-"+pg)?pg:"home";
+  $$(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+page));
+  $$("a.nl").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+page));
+  $("#links").classList.remove("open");
+  hydrate();reveal();
+  if(sub==="gallery")setTimeout(()=>$("#gallery").scrollIntoView({behavior:"smooth"}),80); else window.scrollTo(0,0);
+  head();
+}
+function hydrate(){ // lazy-set backgrounds and images for the visible page
+  $$(".page.on [data-bg]").forEach(e=>{e.style.backgroundImage=`url(${IMG(e.dataset.bg)})`});
+  $$(".page.on img[data-src]").forEach(e=>{e.src=IMG(e.dataset.src);e.onerror=()=>e.style.opacity=0;e.removeAttribute("data-src")});
+}
+function head(){const h=$("#hd"),top=scrollY<40&&$(".page.on .hero");h.classList.toggle("solid",!top)}
+addEventListener("scroll",head);addEventListener("hashchange",route);
+
+/* ===== THEME / NAV ===== */
+$("#theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light"};
+$("#burger").onclick=()=>$("#links").classList.toggle("open");
+
+/* ===== CARDS, MENU, GALLERY ===== */
+const cardHTML=m=>`<article class="card"><div class="im">${imgTag(m.img,m.name)}</div><div class="b"><h3>${m.name}</h3><p>${m.desc}</p>
+<div class="row"><span class="price">${inr(m.price)}<small style="color:var(--mute);font:.7rem Inter"> sample</small></span><button class="add" data-add="${m.id}">Add to Cart</button></div></div></article>`;
+$("#sig").innerHTML=SIG.map(i=>cardHTML(MENU[i])).join("");
+const CATS=["All",...new Set(MENU.map(m=>m.cat))];let curCat="All";
+$("#cats").innerHTML=CATS.map(c=>`<button class="cat${c==="All"?" on":""}" data-cat="${c}">${c}</button>`).join("");
+function renderMenu(){
+  const q=$("#q").value.trim().toLowerCase();
+  const l=MENU.filter(m=>(curCat==="All"||m.cat===curCat)&&(m.name+m.desc).toLowerCase().includes(q));
+  $("#mgrid").innerHTML=l.length?l.map(cardHTML).join(""):`<p class="lead">No dishes match your search. Try another name or category.</p>`;
+  reveal();
+}
+$("#q").oninput=renderMenu;
+$("#cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;curCat=b.dataset.cat;$$(".cat").forEach(c=>c.classList.toggle("on",c===b));renderMenu()};
+renderMenu();
+$$("[data-gal]").forEach(g=>g.innerHTML=["bi","mo","mo2","cu","no","ro","bi2","cu2"].map(k=>imgTag(k,"MummyS dish")).join(""));
+
+/* ===== CART ===== */
+let cart={};
+const open=v=>{$("#drawer").classList.toggle("open",v);$("#shade").classList.toggle("open",v)};
+$("#cartBtn").onclick=()=>open(true);$("#closeCart").onclick=$("#shade").onclick=()=>open(false);
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;drawCart();toast(MENU[id].name+" added")}
+  const w=e.target.closest("[data-wa]");if(w){w.dataset.wa==="order"?orderWA():sendWA("Hello MummyS, I have a question.")}
+});
+function drawCart(){
+  const ids=Object.keys(cart);let total=0,n=0;
+  $("#items").innerHTML=ids.length?ids.map(id=>{const m=MENU[id],q=cart[id];total+=m.price*q;n+=q;
+    return `<div class="ci"><div>${m.name}<small>${inr(m.price)} each · ${inr(m.price*q)}</small></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="Decrease">−</button>${q}<button data-q="${id}" data-d="1" aria-label="Increase">+</button><button class="rm" data-rm="${id}" aria-label="Remove">✕</button></div></div>`}).join("")
+    :`<p class="lead" style="padding:30px 0">Your cart is empty. Add dishes from the menu.</p>`;
+  $("#total").textContent=inr(total);$("#cnt").textContent=n;
+}
+$("#items").onclick=e=>{const q=e.target.dataset.q,r=e.target.dataset.rm;
+  if(q){cart[q]+=+e.target.dataset.d;if(cart[q]<1)delete cart[q]}
+  if(r)delete cart[r];drawCart()};
+$("#clear").onclick=()=>{cart={};drawCart()};
+function orderWA(){
+  const ids=Object.keys(cart);if(!ids.length){toast("Your cart is empty. Add dishes first.");open(true);return}
+  let t=0,lines=ids.map(id=>{const m=MENU[id],q=cart[id];t+=m.price*q;return `• ${m.name} x${q} — ${inr(m.price*q)}`});
+  sendWA(`Hello MummyS! I'd like to order:\n\n${lines.join("\n")}\n\nEstimated total: ${inr(t)}\n(Prices are estimates; please confirm.)`);
+}
+$("#orderWa").onclick=orderWA;drawCart();
+
+/* ===== FORMS (validate, then hand off to WhatsApp) ===== */
+function form(id,build){
+  const f=$(id);
+  if(f.date)f.date.min=new Date().toISOString().split("T")[0];
+  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),err=$(".err",f);let m="";
+    for(const el of f.elements){if(el.required&&!el.value.trim()){m=`Please fill in: ${el.previousElementSibling?.textContent||el.name}.`;break}}
+    if(!m&&d.phone&&!/^(\+?91[\s-]?)?[6-9]\d{9}$|^0?\d{10}$/.test(d.phone.replace(/\s/g,"")))m="Enter a valid 10-digit phone number.";
+    if(!m&&d.email&&!/^\S+@\S+\.\S+$/.test(d.email))m="Enter a valid email address.";
+    if(!m&&d.date&&d.date<f.date.min)m="Choose today or a future date.";
+    err.textContent=m;if(!m)sendWA(build(d))};
+}
+form("#fRes",d=>`Reservation request — MummyS\n\nName: ${d.name}\nPhone: ${d.phone}\nDate: ${d.date}\nTime: ${d.time}\nGuests: ${d.guests}\nRequests: ${d.notes||"None"}\n\nPlease confirm availability.`);
+form("#fGrp",d=>`Group enquiry — MummyS\n\nName: ${d.name}\nPhone: ${d.phone}\nEvent: ${d.event}\nDate: ${d.date}\nGuests: ${d.guests}\nRequirements: ${d.notes||"None"}`);
+form("#fCon",d=>`Message for MummyS\n\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nSubject: ${d.subject}\n\n${d.notes}`);
+
+/* ===== CONTACT EXTRAS ===== */
+$("#callNow").href="tel:"+PHONE_TEL;
+$("#dirs").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent("MummyS Fastfood & Restaurant, "+ADDRESS);
+$("#map").src="https://www.google.com/maps?q="+encodeURIComponent("MummyS Fastfood & Restaurant, "+ADDRESS)+"&output=embed";
+if(UPI_ID)$("#upi").textContent=UPI_ID;
+route();
+</script>
+</body>
+</html>
